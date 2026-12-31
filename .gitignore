@@ -1,0 +1,10 @@
+data/
+outputs/
+.venv/
+__pycache__/
+*.pt
+*.onnx
+*.npz
+*.jpg
+*.png
+completion.json

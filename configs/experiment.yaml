@@ -1,0 +1,10 @@
+# Fill the null values from the timing runs, before stage 2's experiment. Do not change them afterwards.
+model: yolo26n.pt
+ultralytics: "8.4.265"     # pinned; the full list is in requirements.lock
+imgsz: null                # 640 or 960, chosen from the timing runs
+batch: null
+epochs: null               # fixed for every run; last.pt is always the model that gets scored
+validation_videos: []      # a few whole videos outside fold 1, for the baseline only
+extra_seed_fold: null      # Dung, 31 Dec 2026: one seed (0) for every run, no extra seeds
+long_runs_approved: false  # Dung sets this to true after seeing the measured time estimate
+head_runs_approved: false   # back to false on 31 Dec 2026: the all-video release run Dung approved is done

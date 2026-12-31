@@ -1,0 +1,78 @@
+{
+  "id": "ppe-video-detection",
+  "title": "PPE Detection on Unseen Video",
+  "tagline": "Measure how much of a detector's score comes from having seen the same video in training.",
+  "summary": "Score a detector, build a fair seen-video versus unseen-video comparison, run your own NMS inside it, and name its errors.",
+  "level": 4,
+  "languages": [
+    "Python"
+  ],
+  "status": "draft",
+  "prerequisites": [
+    "Python 3.10+",
+    "NumPy",
+    "Phase 4: object detection, and your yolo-decode-nms answer",
+    "Stage 5: PyTorch and scikit-learn (the project's .venv)"
+  ],
+  "stages": [
+    {
+      "id": "01-label-to-score",
+      "title": "Turn labels into a scored baseline",
+      "planStage": 2,
+      "language": "python",
+      "summary": "Match detections to labelled boxes and compute average precision.",
+      "concepts": [
+        "greedy matching",
+        "average precision",
+        "leakage"
+      ]
+    },
+    {
+      "id": "02-seen-vs-unseen",
+      "title": "Measure the seen-video gap",
+      "planStage": 3,
+      "language": "python",
+      "summary": "Build two training sets that differ only in having seen the test videos, and compare them by video.",
+      "concepts": [
+        "controlled comparison",
+        "paired bootstrap",
+        "sample size"
+      ]
+    },
+    {
+      "id": "03-own-nms",
+      "title": "Run your own NMS inside YOLO",
+      "planStage": 4,
+      "language": "python",
+      "summary": "Decode raw YOLO output and suppress overlaps one class at a time with your nms.",
+      "concepts": [
+        "output decoding",
+        "class-wise NMS",
+        "equivalence testing"
+      ]
+    },
+    {
+      "id": "04-explain-failures",
+      "title": "Explain the failures",
+      "planStage": 5,
+      "language": "python",
+      "summary": "Sort every error into a named kind, and test on low-contrast images.",
+      "concepts": [
+        "error analysis",
+        "distribution shift"
+      ]
+    },
+    {
+      "id": "05-paa-assignment",
+      "title": "Replace YOLO26's assignment with PAA",
+      "planStage": null,
+      "language": "python",
+      "summary": "Score each label's candidate cells, fit a two-Gaussian mixture, and train the head with the cells it picks.",
+      "concepts": [
+        "label assignment",
+        "Gaussian mixture EM",
+        "ablation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+ "clinical_simulation_1": {
+  "map": 0.042677583070614845,
+  "map50": 0.1341463529014551,
+  "classes": {
+   "Gown_Absent_ga": 0.12331074839297636,
+   "Gown_Incomplete_gi": 0.024015386952496907,
+   "Gown_Complete_gc": 0.035795408646760216,
+   "Glove_Absent_ha": 0.05628194745131232,
+   "Glove_Complete_hc": 0.09812825637789493,
+   "Regular_Mask_Complete_rc": 0.0008823102361902747,
+   "Mask_Absent_ma": 0.00019663617977563313,
+   "N95_complete_nc": 0.0028099703275121313
+  }
+ },
+ "clinical_simulation_2": {
+  "map": 0.0641730859087238,
+  "map50": 0.169998384714879,
+  "classes": {
+   "Gown_Absent_ga": 0.1914048247211517,
+   "Gown_Incomplete_gi": 0.08226821610559741,
+   "Gown_Complete_gc": 0.0047907219397077035,
+   "Glove_Absent_ha": 0.023900811178442217,
+   "Glove_Complete_hc": 0.20883879699331956,
+   "Regular_Mask_Complete_rc": 6.449904050413845e-05,
+   "Mask_Absent_ma": 0.0,
+   "N95_complete_nc": 0.0021168172910675997
+  }
+ },
+ "clinical_simulation_3": {
+  "map": 0.0418132059922399,
+  "map50": 0.1575904041555836,
+  "classes": {
+   "Gown_Absent_ga": 0.08567289535986387,
+   "Gown_Incomplete_gi": 0.031462094353979383,
+   "Gown_Complete_gc": 0.001683856033096321,
+   "Glove_Absent_ha": 0.0017874219302450776,
+   "Glove_Complete_hc": 0.1485369152573232,
+   "Regular_Mask_Complete_rc": 0.00021003939522147146,
+   "N95_complete_nc": 0.023339219615949997
+  }
+ },
+ "clinical_simulation_4": {
+  "map": 0.05404865744071472,
+  "map50": 0.15839100145997834,
+  "classes": {
+   "Gown_Incomplete_gi": 0.03780656207143242,
+   "Glove_Absent_ha": 0.002166780627279442,
+   "Glove_Complete_hc": 0.1480582431617345,
+   "Regular_Mask_Complete_rc": 0.08221170134312727,
+   "N95_complete_nc": 0.0
+  }
+ },
+ "clinical_simulation_5": {
+  "map": 0.06626236730405398,
+  "map50": 0.19242012321275664,
+  "classes": {
+   "Gown_Absent_ga": 0.09639237097696501,
+   "Glove_Absent_ha": 0.061789156700633875,
+   "Glove_Complete_hc": 0.06069787008524709,
+   "Regular_Mask_Complete_rc": 0.04617007145336995
+  }
+ },
+ "bed_sim_donning_doffing": {
+  "map": 0.09938810181954166,
+  "map50": 0.24764103326076617,
+  "classes": {
+   "Gown_Absent_ga": 0.20922306225880366,
+   "Gown_Incomplete_gi": 0.10175902371046892,
+   "Glove_Absent_ha": 0.06240227926012726,
+   "Glove_Complete_hc": 0.21084531221153663,
+   "Regular_Mask_Complete_rc": 0.006374760166489311,
+   "N95_complete_nc": 0.005724173309824265
+  }
+ },
+ "bed_sim_ma": {
+  "map": 0.074007525086937,
+  "map50": 0.24702718066151783,
+  "classes": {
+   "Gown_Complete_gc": 0.15311897129165955,
+   "Glove_Absent_ha": 0.12596975110849878,
+   "Mask_Absent_ma": 0.014353192821763006,
+   "Mask_Incomplete_mi": 0.0025881851258266622
+  }
+ },
+ "move_sim_1": {
+  "map": 0.06698386137860557,
+  "map50": 0.17735619633001087,
+  "classes": {
+   "Gown_Absent_ga": 0.10401474313434973,
+   "Gown_Incomplete_gi": 0.02461328902638854,
+   "Glove_Absent_ha": 0.052746060274757464,
+   "Glove_Complete_hc": 0.1982463156511409,
+   "Regular_Mask_Complete_rc": 0.009984449776527722,
+   "N95_complete_nc": 0.012298310408468996
+  }
+ },
+ "move_sim_2": {
+  "map": 0.04006950182287713,
+  "map50": 0.13270053845759364,
+  "classes": {
+   "Gown_Absent_ga": 0.10904760492231218,
+   "Gown_Incomplete_gi": 0.024907032012179593,
+   "Gown_Complete_gc": 0.051189852605297514,
+   "Glove_Absent_ha": 0.01927835097933777,
+   "Glove_Complete_hc": 0.08180289408180764,
+   "Regular_Mask_Complete_rc": 0.01990945531712101,
+   "Mask_Absent_ma": 0.00017060504231281552,
+   "Mask_Incomplete_mi": 0.047965007718350106,
+   "N95_complete_nc": 0.0063547137271754844
+  }
+ },
+ "bed_sim_1": {
+  "map": 0.08710720175687452,
+  "map50": 0.27130354981780846,
+  "classes": {
+   "Gown_Absent_ga": 0.1960848139215939,
+   "Gown_Incomplete_gi": 0.012100703421001242,
+   "Gown_Complete_gc": 0.09570106594883647,
+   "Glove_Absent_ha": 0.1129476732649072,
+   "Glove_Complete_hc": 0.01870175222803374
+  }
+ },
+ "bed_sim_n95": {
+  "map": 0.08222573724880974,
+  "map50": 0.21413085899835416,
+  "classes": {
+   "Gown_Incomplete_gi": 0.014931535725122975,
+   "Gown_Complete_gc": 0.10598813100074607,
+   "Glove_Absent_ha": 0.0881405496594109,
+   "Glove_Complete_hc": 0.19502850136048416,
+   "N95_complete_nc": 0.007039968498284599
+  }
+ },
+ "move_sim_3": {
+  "map": 0.055125990649068535,
+  "map50": 0.17444309421382045,
+  "classes": {
+   "Gown_Absent_ga": 0.09991720659130018,
+   "Gown_Incomplete_gi": 0.005873049172294531,
+   "Gown_Complete_gc": 0.11893247814874863,
+   "Glove_Absent_ha": 0.03411719800847869,
+   "Glove_Complete_hc": 0.09876630439307103,
+   "Regular_Mask_Complete_rc": 0.01963373470394518,
+   "N95_complete_nc": 0.008641963525641477
+  }
+ },
+ "move_sim_4": {
+  "map": 0.04958326196085416,
+  "map50": 0.14919967959824665,
+  "classes": {
+   "Gown_Absent_ga": 0.14628017181849914,
+   "Gown_Incomplete_gi": 0.017654696310374238,
+   "Gown_Complete_gc": 0.04886309376980394,
+   "Glove_Absent_ha": 0.019681191238353254,
+   "Glove_Complete_hc": 0.15515370582767626,
+   "Regular_Mask_Complete_rc": 0.007626863097651683,
+   "Mask_Absent_ma": 5.8135211175701795e-05,
+   "N95_complete_nc": 0.001348238413299068
+  }
+ },
+ "move_sim_5": {
+  "map": 0.045022678077453374,
+  "map50": 0.1624679701601537,
+  "classes": {
+   "Gown_Absent_ga": 0.11172311890634275,
+   "Glove_Absent_ha": 0.02839323170432544,
+   "Regular_Mask_Complete_rc": 0.03931414288822854,
+   "Mask_Absent_ma": 0.0006602188109167821
+  }
+ },
+ "move_sim_6": {
+  "map": 0.11575990458768215,
+  "map50": 0.2969351202591329,
+  "classes": {
+   "Gown_Absent_ga": 0.2836943453645643,
+   "Gown_Incomplete_gi": 0.10132947708201194,
+   "Glove_Absent_ha": 0.055394638457486725,
+   "Glove_Complete_hc": 0.1302693511573679,
+   "Mask_Incomplete_mi": 0.00811171087697993
+  }
+ },
+ "move_sim_7": {
+  "map": 0.07094084684196192,
+  "map50": 0.17435669835296022,
+  "classes": {
+   "Gown_Absent_ga": 0.2230661272458654,
+   "Gown_Incomplete_gi": 0.10313468162826996,
+   "Glove_Absent_ha": 0.0279978164836051,
+   "Glove_Complete_hc": 0.06654694259785834,
+   "Regular_Mask_Complete_rc": 0.002994152894227243,
+   "Mask_Incomplete_mi": 0.0019053602019454812
+  }
+ },
+ "move_sim_fi": {
+  "map": 0.028366815195475438,
+  "map50": 0.07281584295794914,
+  "classes": {
+   "Gown_Complete_gc": 0.10903672877512119,
+   "Regular_Mask_Complete_rc": 0.0008207070780420616,
+   "Mask_Absent_ma": 6.797640361438235e-05,
+   "Mask_Incomplete_mi": 0.0035418485251241076
+  }
+ },
+ "move_sim_gg": {
+  "map": 0.032265397420689956,
+  "map50": 0.0759412871607113,
+  "classes": {
+   "Gown_Complete_gc": 0.12774142250301077,
+   "Regular_Mask_Complete_rc": 0.00019225295501502714,
+   "Mask_Absent_ma": 0.0008641079707430294,
+   "Mask_Incomplete_mi": 0.00026380625399101984
+  }
+ },
+ "move_sim_papr": {
+  "map": 0.022989553438252007,
+  "map50": 0.06459036741166703,
+  "classes": {
+   "Gown_Complete_gc": 0.022989553438252007
+  }
+ },
+ "move_sim_pg": {
+  "map": 0.05087155934949106,
+  "map50": 0.12315126978614853,
+  "classes": {
+   "Gown_Complete_gc": 0.14033211605161022,
+   "Glove_Absent_ha": 0.011890139022510616,
+   "Mask_Incomplete_mi": 0.0003924229743523373
+  }
+ },
+ "move_sim_sg": {
+  "map": 0.01695948326550132,
+  "map50": 0.06757469165710384,
+  "classes": {
+   "Gown_Complete_gc": 0.05571496420866444,
+   "Regular_Mask_Complete_rc": 0.011932409320492865,
+   "Mask_Absent_ma": 5.69945455320998e-05,
+   "Mask_Incomplete_mi": 0.0001335649873158817
+  }
+ },
+ "bed_sim_2": {
+  "map": 0.06511670567828258,
+  "map50": 0.27982236803033717,
+  "classes": {
+   "Gown_Complete_gc": 0.10160642097565935,
+   "Mask_Incomplete_mi": 0.028626990380905815
+  }
+ },
+ "bed_sim_3": {
+  "map": 0.07152298918601352,
+  "map50": 0.32118393678225887,
+  "classes": {
+   "Gown_Complete_gc": 0.11004537199088427,
+   "Mask_Incomplete_mi": 0.03300060638114276
+  }
+ },
+ "move_sim_8": {
+  "map": 0.1027616804949963,
+  "map50": 0.29030781131243766,
+  "classes": {
+   "Gown_Absent_ga": 0.14353414489680244,
+   "Gown_Complete_gc": 0.26175764091236053,
+   "Mask_Absent_ma": 0.00044846880129473357,
+   "Mask_Incomplete_mi": 0.009234475084982695,
+   "N95_complete_nc": 0.09883367277954112
+  }
+ },
+ "move_sim_gg2": {
+  "map": 0.11415246303904165,
+  "map50": 0.29404648406820416,
+  "classes": {
+   "Gown_Absent_ga": 0.3182972640817937,
+   "Gown_Incomplete_gi": 0.23221129130785476,
+   "Regular_Mask_Complete_rc": 0.01513825893302162,
+   "Mask_Incomplete_mi": 0.001188961583145323,
+   "N95_complete_nc": 0.00392653928939291
+  }
+ },
+ "move_sim_papr_gi": {
+  "map": 0.12027192522686522,
+  "map50": 0.31729399847835904,
+  "classes": {
+   "Gown_Absent_ga": 0.029246418287827397,
+   "Gown_Incomplete_gi": 0.21129743216590305
+  }
+ }
+}

@@ -1,0 +1,114 @@
+# AGENT SPECIFICATION: PAA O2M Assigner for YOLO26 (Ultralytics 8.4.265)
+# Purpose: Pre-flight constraints, mandatory fixes, unit tests, and pilot-run diagnostics.
+# Target: 12 head-only runs (layers 0-22 frozen, layer 23 trainable, 18 R2PPE classes).
+
+================================================================================
+SECTION 1: EXPERIMENTAL INVARIANTS (DO NOT VIOLATE)
+================================================================================
+1.1 BRANCH_ISOLATION
+    - Drop the one-to-one (O2O) branch in all 4 experimental cells.
+    - Hold the one-to-many (O2M) loss weight constant (disable 0.8 -> 0.1 decay).
+    - Keep soft-target normalization and multi-GT conflict resolution (higher IoU)
+      identical to stock Ultralytics so only the positive-cell mask differs.
+
+1.2 INITIALIZATION_AND_FREEZING
+    - Keep `Detect.bias_init()` active in all arms (both COCO-head and random-head).
+    - Freeze layers 0..22.
+    - ASSERTION: Verify all BatchNorm layers in 0..22 remain in `.eval()` mode
+      throughout training (running stats must not update).
+    - ASSERTION: Log transferred keys in layer 23 and confirm 0 class rows were
+      remapped by name from COCO (R2PPE has 0 name overlap with COCO).
+    - SCOPE_NOTE: Frame results as head adaptation on fixed COCO features, not
+      end-to-end backbone representation learning.
+
+================================================================================
+SECTION 2: KNOWN TRAPS & MANDATORY FIXES
+================================================================================
+
+[TRAP_01] PRE-TRUNCATING CANDIDATES BY LOWEST LOSS BREAKS ANCHOR-FREE PAA
+  - Cause: Taking the 9 lowest-loss cells per level before fitting the 2-component
+    GMM over-prunes large/medium boxes on anchor-free grids (1 cell/location).
+    All 9 cells may already be strong positives, forcing the GMM to split valid
+    positives while small boxes (<4 cells) keep 100% of candidates.
+  - Mandatory Fix (choose one):
+      Option A: Select the 9 spatially closest in-box cells to the GT center per
+                level (ATSS-style), preserving loss-space variance for the GMM.
+      Option B: Feed all in-box cells per level into batched EM using a higher
+                padding cap (e.g., 25-30 cells per level).
+
+[TRAP_02] WRONG LAMBDA SCALE & PROBABILITY CLAMPING DESTROY SCORE SIGNAL
+  - Cause A: Using Ultralytics loss gain ratio (`box / cls` ~= 15) as lambda
+    causes `lambda * (1 - IoU)` to dominate `-log(s)`, collapsing PAA into a
+    pure IoU ranker.
+  - Cause B: Clamping predicted probability `s` at `1e-4` clips every P3 cell at
+    epoch 0 because `bias_init()` sets P3 bias to `log(5/18/6400) ~= -10.05`
+    (`s ~= 4.3e-5`), wiping out P3 classification variance.
+  - Mandatory Fix:
+      1. Compute classification term in logit space: `F.softplus(-logit)`
+         (exact `-log(sigmoid(logit))` with no underflow or artificial floor).
+      2. Set `lambda` in `[1.0, 2.0]` initially (matching focal vs. GIoU scale).
+      3. Inspect `std(cls_term)` vs `std(lambda * (1 - IoU))` on batch 0 to
+         confirm neither term drowns out the other.
+
+[TRAP_03] CROSS-LEVEL BIAS OFFSET CAN STARVE P3 IN POOLED GMM
+  - Cause: `bias_init()` creates a stride-dependent offset in `-log(s)` at
+    epoch 0: P3 ~= 10.05 (+2.77 vs P5), P4 ~= 8.66 (+1.39 vs P5), P5 ~= 7.27.
+    When pooling candidates across levels into one 1D GMM with small lambda,
+    the GMM can trivially split by stride (P5/P4 positive, P3 negative).
+  - Mandatory Fix / Contingency:
+      1. Do NOT alter `bias_init()`.
+      2. Monitor P3 / P4 / P5 positive share during epochs 1-3 of the pilot run.
+      3. IF P3 is starved on multi-level GTs:
+         - Fix 3A (Preferred): Subtract each level's initial bias constant inside
+           the PAA score computation only.
+         - Fix 3B (Alternative): Increase `lambda` to `[3.0, 5.0]` so IoU can
+           bridge the 1.39 adjacent-level step.
+
+[TRAP_04] EM NUMERICAL INSTABILITY & CUTOFF MISMATCH
+  - Cause: Single outliers in right-skewed loss distributions can trap the
+    high-loss component when `means_init = [min, max]`. Using `posterior > 0.5`
+    diverges from `kkhoot/PAA`.
+  - Mandatory Fix:
+      1. Batched 1D 2-component GMM EM on GPU: fixed 10 steps,
+         `means_init = [min, max]`, `weights = 0.5`, `precisions = 1.0`,
+         explicit variance floor, boolean mask for variable candidate counts.
+      2. Fallback rule: GTs with `< 4` candidates -> mark all candidates positive.
+      3. Exact positive cutoff: `loss <= loss[argmax(pos_pdf)]` (mode peak of
+         the low-loss component), matching `kkhoot/PAA`.
+
+[TRAP_05] SOFT-TARGET METRIC DAMPING (INTERPRETATION CAVEAT)
+  - Cause: Applying stock TAL soft-target normalization (`s^0.5 * IoU^6`) to
+    PAA's positive mask heavily down-weights moderate-IoU cells that PAA may
+    admit based on strong classification scores.
+  - Action: Keep stock normalization for clean ablation, but log this caveat
+    when interpreting small mAP deltas between PAA and stock arms.
+
+================================================================================
+SECTION 3: REQUIRED PRE-FLIGHT UNIT TESTS (MUST PASS BEFORE PILOT RUN)
+================================================================================
+Run pytest comparing batched GPU PyTorch EM against `sklearn.mixture.GaussianMixture`
+on the following 4 mandatory input regimes:
+  [TEST_01] Bimodal distribution (standard positive/negative separation) -> parity check.
+  [TEST_02] Unimodal uniform noise (simulates epoch-0 random head) -> no NaN/Inf.
+  [TEST_03] All-constant scores (zero variance) -> variance floor prevents collapse.
+  [TEST_04] 26 clustered points + 1 extreme high-loss outlier -> verify cutoff
+            behavior and confirm no NaN/Inf.
+
+Additional startup assertions:
+  [TEST_05] Confirm `model.model[0..22]` params have `requires_grad == False`
+            and all BN submodules have `training == False`.
+  [TEST_06] Confirm `model.model[23]` final class conv weights are fresh/random
+            and biases match `log(5 / 18 / cells)` per stride.
+
+================================================================================
+SECTION 4: PILOT-RUN DIAGNOSTICS (LOG PER EPOCH FOR EPOCHS 1-3)
+================================================================================
+Before launching all 12 runs, execute a timed pilot run and log:
+  1. `pos_per_gt_small`, `pos_per_gt_medium`, `pos_per_gt_large`
+     (Check: large boxes are not over-pruned relative to small boxes.)
+  2. `pos_share_p3`, `pos_share_p4`, `pos_share_p5`
+     (Check: P3 is not starved on multi-level objects; trigger TRAP_03 fix if so.)
+  3. `em_fallback_rate` (fraction of GTs hitting `< 4` candidates).
+  4. `std_cls_term` vs `std_iou_term` on batch 0 and end of epoch 1
+     (Check: both terms have comparable spread; neither dominates).
+  5. Wall-clock time per epoch (to confirm 12-run budget).

@@ -1,0 +1,534 @@
+{
+ "images": 10034,
+ "boxes": 123751,
+ "videos": 26,
+ "split": {
+  "train": 8027,
+  "test": 2007,
+  "overlap": 0,
+  "union_is_combined": true,
+  "duplicate_names": 0,
+  "videos_in_both": 26
+ },
+ "numbering": {
+  "bed_sim_1": {
+   "n": 76,
+   "min": 0,
+   "max": 75,
+   "steps": [
+    [
+     1,
+     75
+    ]
+   ]
+  },
+  "bed_sim_2": {
+   "n": 113,
+   "min": 0,
+   "max": 112,
+   "steps": [
+    [
+     1,
+     112
+    ]
+   ]
+  },
+  "bed_sim_3": {
+   "n": 491,
+   "min": 0,
+   "max": 492,
+   "steps": [
+    [
+     1,
+     488
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  "bed_sim_donning_doffing": {
+   "n": 225,
+   "min": 0,
+   "max": 257,
+   "steps": [
+    [
+     1,
+     214
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  "bed_sim_ma": {
+   "n": 434,
+   "min": 0,
+   "max": 433,
+   "steps": [
+    [
+     1,
+     433
+    ]
+   ]
+  },
+  "bed_sim_n95": {
+   "n": 337,
+   "min": 1,
+   "max": 340,
+   "steps": [
+    [
+     1,
+     335
+    ],
+    [
+     4,
+     1
+    ]
+   ]
+  },
+  "clinical_simulation_1": {
+   "n": 600,
+   "min": 0,
+   "max": 599,
+   "steps": [
+    [
+     1,
+     599
+    ]
+   ]
+  },
+  "clinical_simulation_2": {
+   "n": 540,
+   "min": 0,
+   "max": 539,
+   "steps": [
+    [
+     1,
+     539
+    ]
+   ]
+  },
+  "clinical_simulation_3": {
+   "n": 480,
+   "min": 0,
+   "max": 479,
+   "steps": [
+    [
+     1,
+     479
+    ]
+   ]
+  },
+  "clinical_simulation_4": {
+   "n": 300,
+   "min": 0,
+   "max": 299,
+   "steps": [
+    [
+     1,
+     299
+    ]
+   ]
+  },
+  "clinical_simulation_5": {
+   "n": 195,
+   "min": 1,
+   "max": 300,
+   "steps": [
+    [
+     1,
+     191
+    ],
+    [
+     29,
+     1
+    ],
+    [
+     73,
+     1
+    ]
+   ]
+  },
+  "move_sim_1": {
+   "n": 232,
+   "min": 0,
+   "max": 323,
+   "steps": [
+    [
+     1,
+     218
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  },
+  "move_sim_2": {
+   "n": 780,
+   "min": 0,
+   "max": 804,
+   "steps": [
+    [
+     1,
+     771
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     1
+    ]
+   ]
+  },
+  "move_sim_3": {
+   "n": 234,
+   "min": 0,
+   "max": 233,
+   "steps": [
+    [
+     1,
+     233
+    ]
+   ]
+  },
+  "move_sim_4": {
+   "n": 300,
+   "min": 0,
+   "max": 299,
+   "steps": [
+    [
+     1,
+     299
+    ]
+   ]
+  },
+  "move_sim_5": {
+   "n": 622,
+   "min": 0,
+   "max": 621,
+   "steps": [
+    [
+     1,
+     621
+    ]
+   ]
+  },
+  "move_sim_6": {
+   "n": 68,
+   "min": 0,
+   "max": 67,
+   "steps": [
+    [
+     1,
+     67
+    ]
+   ]
+  },
+  "move_sim_7": {
+   "n": 67,
+   "min": 0,
+   "max": 66,
+   "steps": [
+    [
+     1,
+     66
+    ]
+   ]
+  },
+  "move_sim_8": {
+   "n": 599,
+   "min": 0,
+   "max": 619,
+   "steps": [
+    [
+     1,
+     590
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     5,
+     1
+    ]
+   ]
+  },
+  "move_sim_fi": {
+   "n": 391,
+   "min": 0,
+   "max": 390,
+   "steps": [
+    [
+     1,
+     390
+    ]
+   ]
+  },
+  "move_sim_gg": {
+   "n": 508,
+   "min": 0,
+   "max": 507,
+   "steps": [
+    [
+     1,
+     507
+    ]
+   ]
+  },
+  "move_sim_gg2": {
+   "n": 354,
+   "min": 0,
+   "max": 353,
+   "steps": [
+    [
+     1,
+     353
+    ]
+   ]
+  },
+  "move_sim_papr": {
+   "n": 369,
+   "min": 0,
+   "max": 368,
+   "steps": [
+    [
+     1,
+     368
+    ]
+   ]
+  },
+  "move_sim_papr_gi": {
+   "n": 849,
+   "min": 0,
+   "max": 854,
+   "steps": [
+    [
+     1,
+     843
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     1
+    ]
+   ]
+  },
+  "move_sim_pg": {
+   "n": 438,
+   "min": 0,
+   "max": 437,
+   "steps": [
+    [
+     1,
+     437
+    ]
+   ]
+  },
+  "move_sim_sg": {
+   "n": 432,
+   "min": 0,
+   "max": 431,
+   "steps": [
+    [
+     1,
+     431
+    ]
+   ]
+  }
+ },
+ "box_quality": {
+  "zero_or_negative": 31,
+  "outside_image": 0,
+  "under_32px_square": 1144,
+  "exact_duplicates": 0,
+  "images_without_boxes": 0
+ },
+ "classes": {
+  "Gown_Absent_ga": {
+   "boxes": 7070,
+   "videos": 18,
+   "videos_with_20plus": 16,
+   "largest_video_share": 0.312
+  },
+  "Gown_Incomplete_gi": {
+   "boxes": 7414,
+   "videos": 18,
+   "videos_with_20plus": 16,
+   "largest_video_share": 0.323
+  },
+  "Gown_Complete_gc": {
+   "boxes": 6141,
+   "videos": 20,
+   "videos_with_20plus": 18,
+   "largest_video_share": 0.132
+  },
+  "Glove_Absent_ha": {
+   "boxes": 11264,
+   "videos": 20,
+   "videos_with_20plus": 17,
+   "largest_video_share": 0.195
+  },
+  "Glove_Complete_hc": {
+   "boxes": 17024,
+   "videos": 15,
+   "videos_with_20plus": 14,
+   "largest_video_share": 0.262
+  },
+  "Regular_Mask_Complete_rc": {
+   "boxes": 3381,
+   "videos": 20,
+   "videos_with_20plus": 16,
+   "largest_video_share": 0.189
+  },
+  "Mask_Absent_ma": {
+   "boxes": 3197,
+   "videos": 19,
+   "videos_with_20plus": 15,
+   "largest_video_share": 0.169
+  },
+  "Mask_Incomplete_mi": {
+   "boxes": 4596,
+   "videos": 22,
+   "videos_with_20plus": 12,
+   "largest_video_share": 0.244
+  },
+  "N95_complete_nc": {
+   "boxes": 3962,
+   "videos": 15,
+   "videos_with_20plus": 12,
+   "largest_video_share": 0.21
+  },
+  "N95_Strap_s": {
+   "boxes": 3647,
+   "videos": 13,
+   "videos_with_20plus": 12,
+   "largest_video_share": 0.262
+  },
+  "Face_Shield_Complete_fc": {
+   "boxes": 5478,
+   "videos": 10,
+   "videos_with_20plus": 10,
+   "largest_video_share": 0.225
+  },
+  "Face_Shield_Incomplete_fi": {
+   "boxes": 2801,
+   "videos": 6,
+   "videos_with_20plus": 5,
+   "largest_video_share": 0.439
+  },
+  "Eyewear_Absent_ea": {
+   "boxes": 5267,
+   "videos": 18,
+   "videos_with_20plus": 15,
+   "largest_video_share": 0.185
+  },
+  "Safety_Glasses_sg": {
+   "boxes": 3010,
+   "videos": 9,
+   "videos_with_20plus": 7,
+   "largest_video_share": 0.498
+  },
+  "Prescription_Glasses_pg": {
+   "boxes": 3217,
+   "videos": 5,
+   "videos_with_20plus": 5,
+   "largest_video_share": 0.503
+  },
+  "Goggles_gg": {
+   "boxes": 3396,
+   "videos": 4,
+   "videos_with_20plus": 4,
+   "largest_video_share": 0.616
+  },
+  "PAPR_pr": {
+   "boxes": 3249,
+   "videos": 2,
+   "videos_with_20plus": 2,
+   "largest_video_share": 0.747
+  },
+  "Head": {
+   "boxes": 29606,
+   "videos": 26,
+   "videos_with_20plus": 26,
+   "largest_video_share": 0.087
+  }
+ },
+ "leakage": {
+  "gap_share": {
+   "<=1": 0.9631,
+   "<=2": 0.9975,
+   "<=5": 1.0
+  },
+  "max_gap": 4,
+  "copy_nearest_train_frame_f1": 0.383,
+  "copy_random_frame_same_video_f1": 0.087,
+  "copy_random_frame_other_video_f1": 0.007
+ },
+ "folds": {
+  "focus_class_fold_cells_covered": "45/45",
+  "images": [
+   2008,
+   2009,
+   2008,
+   2006,
+   2003
+  ],
+  "videos": [
+   [
+    "bed_sim_3",
+    "move_sim_1",
+    "move_sim_7",
+    "move_sim_papr",
+    "move_sim_papr_gi"
+   ],
+   [
+    "bed_sim_donning_doffing",
+    "move_sim_4",
+    "move_sim_5",
+    "move_sim_gg",
+    "move_sim_gg2"
+   ],
+   [
+    "bed_sim_n95",
+    "move_sim_2",
+    "move_sim_6",
+    "move_sim_fi",
+    "move_sim_sg"
+   ],
+   [
+    "clinical_simulation_2",
+    "clinical_simulation_5",
+    "move_sim_3",
+    "move_sim_8",
+    "move_sim_pg"
+   ],
+   [
+    "bed_sim_1",
+    "bed_sim_2",
+    "bed_sim_ma",
+    "clinical_simulation_1",
+    "clinical_simulation_3",
+    "clinical_simulation_4"
+   ]
+  ],
+  "missing": []
+ }
+}
