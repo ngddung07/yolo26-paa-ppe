@@ -1,4 +1,4 @@
-# PPE detection on unseen video
+# PPE detection on unseen videos
 
 **Question:** how much of a protective-equipment detector's score comes from having seen the same video during training?
 
